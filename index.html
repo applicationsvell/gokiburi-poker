@@ -258,8 +258,13 @@ claude-share{--claude-color:var(--ink);--claude-background:var(--paper3);--claud
 .k-wide .gmenu{width:40px;height:40px;font-size:19px}.k-pt .gmenu{width:34px;height:34px;font-size:16px;border-width:2px;box-shadow:var(--shs)}
 
 /* 席（森の上の羊皮紙のマット）。表のカードは自分の前に種類ごとに重ねて置く */
-.zn{position:absolute;border-radius:calc(var(--zr)*1.1) calc(var(--zr)*.8) calc(var(--zr)*1.25) calc(var(--zr)*.9)/calc(var(--zr)*.9) calc(var(--zr)*1.25) calc(var(--zr)*.8) calc(var(--zr)*1.1);border:2.5px solid var(--ink);padding:var(--zp);display:flex;flex-direction:column;gap:var(--fg);z-index:2;box-shadow:var(--sh);transition:box-shadow .3s,opacity .4s,filter .4s}
-.zn::before{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--paper) var(--tex);background-blend-mode:multiply;opacity:.9;z-index:-1;transition:background-color .3s,opacity .3s}
+.zn{position:absolute;border-radius:calc(var(--zr)*1.1) calc(var(--zr)*.8) calc(var(--zr)*1.25) calc(var(--zr)*.9)/calc(var(--zr)*.9) calc(var(--zr)*1.25) calc(var(--zr)*.8) calc(var(--zr)*1.1);border:2.5px dashed transparent;padding:var(--zp);display:flex;flex-direction:column;gap:var(--fg);z-index:2;transition:box-shadow .3s,opacity .4s,filter .4s,background-color .3s,border-color .3s}
+/* 名前の札だけ半透明の羊皮紙。札は中身の幅に合わせる */
+.zh{position:relative;z-index:0;align-self:flex-start;width:max-content;max-width:100%}
+.zh::before{content:'';position:absolute;inset:-3px -9px -3px -4px;z-index:-1;border-radius:calc(var(--hdr)*.5) calc(var(--hdr)*.42) calc(var(--hdr)*.55) calc(var(--hdr)*.45);background:rgba(244,233,206,.74) var(--tex);background-blend-mode:multiply;border:2px solid rgba(42,38,32,.85);box-shadow:0 3px 9px rgba(0,0,0,.32);transition:background-color .3s,box-shadow .3s}
+.zn .zh .nm{flex:0 1 auto}
+.zn.nar .zh{width:100%}
+.zh .mk{top:-1.05em;right:-.9em}
 .zh{flex:none;display:flex;align-items:center;gap:.4em;height:var(--hdr);min-width:0}
 .zn .av{flex:none;width:var(--hdr);height:var(--hdr);border-radius:50%;border:2px solid var(--ink);overflow:hidden;background:var(--paper2);animation:avBreath 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.45s)}
 @keyframes avBreath{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.05) rotate(2deg)}}
@@ -279,7 +284,8 @@ claude-share{--claude-color:var(--ink);--claude-background:var(--paper3);--claud
 .sl{position:absolute;left:0;top:0;width:var(--fw);height:var(--fh);border-radius:calc(var(--fw)*.06);box-shadow:0 1px 0 rgba(42,38,32,.4),0 3px 6px rgba(12,20,16,.35)}
 .seal,.sl b,.hc2 .ct{background:radial-gradient(circle at 34% 30%,#c95d4c,#8e3026 72%);color:#f8ead0;border:2px solid #5a1b14;border-radius:48% 52% 50% 50%/52% 48% 52% 48%;font-family:var(--disp);font-weight:400;box-shadow:0 1px 3px rgba(0,0,0,.45),inset 0 0 0 1.5px rgba(255,220,190,.25)}
 .sl b{position:absolute;right:-.5em;top:-.55em;min-width:1.5em;height:1.5em;font-size:clamp(.72em,calc(var(--fw)*.3),1.15em);display:grid;place-items:center;padding:0 .28em;line-height:1}
-.sl.e{background:rgba(250,244,228,.35);outline:2px dashed rgba(42,38,32,.28);outline-offset:-2px;box-shadow:none}.sl.e .ci{opacity:.17;filter:grayscale(1) sepia(.3)}
+.sl.e{background:rgba(255,250,236,.05);outline:2px dashed rgba(250,240,214,.6);outline-offset:-2px;box-shadow:0 0 0 1px rgba(16,24,18,.22),inset 0 0 0 1px rgba(16,24,18,.18)}.sl.e .ci{opacity:.1;filter:grayscale(1) brightness(1.8)}
+.zn.tgt .sl.e{outline-color:rgba(246,206,120,.85)}
 .sl.w{animation:danger 1.3s ease-in-out infinite}.sl.w b{animation:sealPulse 1.3s ease-in-out infinite}
 .sl.x::after{content:'';position:absolute;inset:0;border-radius:inherit;background:rgba(150,40,30,.42);box-shadow:inset 0 0 0 3px #8e3026}
 .sl.pop{animation:slPop .9s var(--soft)}
@@ -294,22 +300,22 @@ claude-share{--claude-color:var(--ink);--claude-background:var(--paper3);--claud
 .tk{position:absolute;left:50%;bottom:-1.1em;transform:translateX(-50%);display:flex;gap:.25em;background:var(--paper3) var(--tex);background-blend-mode:multiply;border:2px solid var(--ink);border-radius:var(--r2);padding:.3em .65em;box-shadow:var(--shs);z-index:1}
 .tk b{width:.42em;height:.42em;border-radius:50%;background:var(--ink);animation:dot 1.3s ease-in-out infinite}.tk b:nth-child(2){animation-delay:.18s}.tk b:nth-child(3){animation-delay:.36s}
 @keyframes dot{0%,100%{transform:translateY(0);opacity:.3}40%{transform:translateY(-.3em);opacity:1}}
-.zn.act{box-shadow:var(--sh),var(--glow)}.zn.act::before{background-color:#f7e6b6;opacity:.96}
+.zn.act .zh::before{background-color:rgba(250,228,166,.93);box-shadow:0 0 0 2px rgba(240,200,110,.9),0 0 16px 5px rgba(255,214,120,.5)}
 .zn.lit{z-index:5}
 .zn.jelly{animation:zSettle .9s var(--soft)}
 @keyframes zSettle{0%,100%{transform:none}35%{transform:translateY(-4px) scale(1.012)}}
-.zn.tgt{border-color:#8a6420;border-style:dashed;cursor:pointer}
-.zn.hov,.zn.drop{border-color:#8a6420;border-style:solid;animation:zSway .9s ease-in-out infinite;box-shadow:var(--sh),var(--glow)}
-.zn.hov::before,.zn.drop::before{background-color:#f6dca4;opacity:.97}
+.zn.tgt{border-color:rgba(242,200,112,.85);background-color:rgba(255,226,150,.07);cursor:pointer}
+.zn.hov,.zn.drop{border-color:rgba(246,206,120,.95);border-style:solid;background-color:rgba(255,226,150,.16);animation:zSway .9s ease-in-out infinite;box-shadow:0 0 18px 4px rgba(255,214,120,.42)}
+.zn.hov .zh::before,.zn.drop .zh::before{background-color:rgba(250,228,166,.95)}
 @keyframes zSway{0%,100%{transform:rotate(-.5deg) translateY(-1px)}50%{transform:rotate(.5deg) translateY(-3px)}}
 .zn.dim{opacity:.6;filter:grayscale(.65) brightness(.9)}
-.zn.lose{border-color:#7a2219;animation:zTrem .4s ease-in-out infinite}.zn.lose::before{background-color:#ebc0b2}
+.zn.lose{animation:zTrem .4s ease-in-out infinite}.zn.lose .zh::before{background-color:rgba(235,192,178,.94);border-color:#7a2219}
 @keyframes zTrem{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg)}}
 .k-wide .zn{border-width:2px}.k-wide .zn .av{border-width:1.5px}.k-wide .hcnt{border-width:1.5px}.k-wide .mk{border-width:1.5px}.k-wide .tk{border-width:1.5px}
 .k-wide .sl b{border-width:1.5px}
-.k-pt .zn{border-width:1.5px;box-shadow:var(--shs)}.k-pt .zh{gap:.25em}.k-pt .zn .av{border-width:1.5px}.k-pt .hcnt{border-width:1px;padding:0 .4em 0 .25em;font-size:.88em}
+.k-pt .zn{border-width:1.5px}.k-pt .zh{gap:.25em}.k-pt .zn .av{border-width:1.5px}.k-pt .hcnt{border-width:1px;padding:0 .4em 0 .25em;font-size:.88em}
 .k-pt .sl{box-shadow:0 1px 3px rgba(12,20,16,.35)}.k-pt .sl b{border-width:1.5px}.k-pt .fc .hn{border-width:1px}
-.k-pt .mk{border-width:1.5px}.k-pt .tk{border-width:1.5px}.k-pt .zn.act{box-shadow:var(--shs),0 0 0 2px rgba(240,200,110,.9),0 0 14px 4px rgba(255,214,120,.5)}.k-pt .zn .nm .tag:not(.r):not(.y){display:none}
+.k-pt .mk{border-width:1.5px}.k-pt .tk{border-width:1.5px}.k-pt .zn .nm .tag:not(.r):not(.y){display:none}
 
 /* 中央の案内 */
 .center{position:absolute;transform:translate(-50%,-50%);width:max-content;max-width:var(--pnw);text-align:center;display:flex;flex-direction:column;align-items:center;gap:.5em;pointer-events:none;z-index:7;transition:top .45s var(--soft),left .45s var(--soft),opacity .3s}
@@ -379,6 +385,17 @@ claude-share{--claude-color:var(--ink);--claude-background:var(--paper3);--claud
 .stamp.ok{color:#2f6b47}.stamp.ng{color:#9c3328}
 @keyframes stampOn{0%{transform:translateX(-50%) rotate(-16deg) scale(2.3);opacity:0;filter:blur(4px)}55%{transform:translateX(-50%) rotate(-4deg) scale(.93);opacity:1;filter:none}75%{transform:translateX(-50%) rotate(-4deg) scale(1.04)}100%{transform:translateX(-50%) rotate(-4deg)}}
 /* 夕暮れのように周りを暗くして、場のカードだけ木漏れ日のように照らす */
+#g-center.stg{font-size:var(--hf);max-width:var(--hdw)}
+#g-center.stg .c1.bigname{font-size:1em;gap:.22em}
+#g-center.stg .c1{font-size:.78em;white-space:normal}
+#g-center.stg .c0{font-size:clamp(11px,.52em,26px);white-space:normal}
+#g-center.stg .c3{font-size:clamp(11px,.4em,19px);white-space:normal}
+#g-center.stg .vb{font-size:.55em;align-self:flex-end;margin-bottom:.18em}
+#stage #g-dock{font-size:var(--bf)}
+#stage #g-dock .cb3{gap:.4em}
+#stage #g-dock .cb3 .btn{font-size:1em;min-height:2.3em;min-width:5.1em;padding:0 .5em;border-width:max(2px,.07em)}
+#stage #g-dock .ans{font-size:1.1em;border-width:max(2px,.08em)}
+#g-play.bigc{font-size:var(--pf)}
 #g-spot{position:absolute;inset:0;pointer-events:none;z-index:4;opacity:0;transition:opacity 1.6s ease,background .6s;background:radial-gradient(circle at var(--sx,50%) var(--sy,50%),rgba(255,226,150,.12) 0,rgba(12,18,14,0) var(--sr,200px),rgba(9,14,11,.62) calc(var(--sr,200px) + 240px))}
 #g-spot.l1{opacity:.55}#g-spot.l2{opacity:1}
 
@@ -2130,7 +2147,7 @@ function solveLayout(L, k, full, play, relax) {
 
 /* 席・場・手札などの位置（自分はいつも下。観戦では1人目が下） */
 function geom(V) {
-  const full = !!V.full, me = V.me, play = me >= 0, key = [LY.kind, LY.W, LY.H, V.n, me, full ? 1 : 0, V.lim].join('|');
+  const full = !!V.full, me = V.me, play = me >= 0, key = [LY.kind, LY.W, LY.H, V.n, me, full ? 1 : 0, V.lim, V.ps.map(q => q.name).join('\u0001')].join('|');
   if (GEO && GEO.key === key) return GEO;
   const L = LY, W = L.W, m = L.m, n = V.n, S = solveLayout(L, n - 1, full, play);
   const { CR, I, T, sd, td, md } = S, [Ls, Ts, Rs] = S.dist, cw = S.cw, ch = Math.round(cw * CARD_R), sr = Math.round(ch * 0.36), gz = L.gz, R = Math.round;
@@ -2160,16 +2177,41 @@ function geom(V) {
   g.log = L.kind === 'pt' ? [m + 2 * L.menu + 18, g.menu[1], W - 2 * m - 2 * L.menu - 18, L.menu] : [W - m - L.logW, bY, L.logW, bc];
   if (!play) g.wbar = L.kind === 'pt' ? [m, bY, W - 2 * m] : [m + 2 * L.menu + 22, bY, L.wbarW];
   g.panelW = Math.min(L.panelW, CR.w - 16);
-  // 中央の舞台：横長の画面は「名前｜大きなカード｜返事」を横に、縦長の画面は縦に並べて、なるべく場の中に収める
-  const gp = L.kind === 'pc' ? 14 : 8, bres = L.kind === 'pc' ? 58 : L.kind === 'wide' ? 42 : 38, minB = L.card[1] * 1.3, ar = L.card[0] / L.card[1], cx = CR.x + CR.w / 2;
-  if (L.kind === 'pt') {
-    const hres = 84, dres = 54, big = Math.max(minB, Math.min(236, CR.w * 0.62 / ar, CR.h - hres - bres - dres - 3 * gp));
-    const tot = hres + bres + big + dres + 3 * gp, top = CR.y + (CR.h - tot) / 2;
-    g.mid = { x: cx, cardY: top + hres + bres + 2 * gp + big / 2, big, head: { x: cx, y: top + hres / 2, a: 'c' }, dock: { x: cx, y: top + hres + bres + big + 3 * gp + dres / 2, a: 'c' }, headW: CR.w - 8 };
-  } else {
-    const big = Math.max(minB, Math.min(L.kind === 'pc' ? 290 : 190, T.h * 0.36, CR.h - bres - 2 * gp)), top = CR.y + (CR.h - bres - gp - big) / 2;
-    const cardY = top + bres + gp + big / 2, hw = big * ar / 2;
-    g.mid = { x: cx, cardY, big, head: { x: cx - hw - gp * 1.6, y: cardY, a: 'r' }, dock: { x: cx + hw + gp * 1.6, y: cardY, a: 'l' }, headW: cx - hw - gp * 1.6 - CR.x - 6 };
+  // 中央の舞台：場の中央の列（左右の席のあいだ）を、上の席の名前の下から自分の席の下まで大きく使う。
+  // 「名前｜大きなカード｜返事」を横に並べるか、縦に積むか、カードが大きくなる方を選ぶ。文字とボタンもカードに合わせて大きく
+  const gp = L.kind === 'pc' ? 14 : 8, ar = L.card[0] / L.card[1], cx = CR.x + CR.w / 2, BF = { pc: 18, wide: 15, pt: 12.5 }[L.kind];
+  const wt = t => [...String(t || '')].reduce((a, c) => a + (c.charCodeAt(0) < 128 ? 0.6 : 1), 0);
+  const headEm = Math.max(3, ...V.ps.map(q => wt(q.name))) + 2.4;
+  const tops = g.z.filter(z => z && z.e === 'T'), bz = g.z[disp];
+  const sy0 = tops.length ? Math.min(...tops.map(z => z.y + L.zp + L.bw + (z.nar ? 2 : 1) * L.hdr + L.g)) : I.y;
+  const SR = { x: CR.x, w: CR.w, y: sy0, h: bz.y + bz.h - L.zp - L.bw - sy0 }, headMax = Math.min(SR.w * 1.4, W - 2 * m - 8), dockMax = W - 2 * m - 8;
+  const headH = hf => Math.max(11, hf * 0.52) * 1.25 + hf * 1.3 + Math.max(11, hf * 0.4) * 1.9 + 4 + hf;   // 「〜から」＋名前＋案内＋すき間
+  const cq = (v, a, b) => Math.max(a, Math.min(b, v)), lay = (big, mode) => {
+    const pf = Math.max(11, Math.min(34, big * 0.058)), rt = pf * 4, rb = pf * 1.1;
+    if (mode === 'h') {
+      const side = SR.w / 2 - ar * big / 2 - gp * 2, bf = Math.min(cq(big * 0.09, 11, 34), side / 6.1), hf = Math.min(cq(big * 0.11, 12, 44), side / headEm);
+      if (rt + big + rb > SR.h || headH(hf) > big * 1.1 || bf < Math.max(11, big * 0.06) || hf < Math.max(12, big * 0.07)) return null;
+      return { pf, bf, hf, rt, rb, side };
+    }
+    const bf = Math.min(cq(big * 0.09, 11, 34), dockMax / 19.5), hf = Math.min(cq(big * 0.11, 12, 44), headMax / headEm), hh = headH(hf), dh = bf * 2.7;
+    if (ar * big > SR.w - 6 || bf < 11 || hf < 12 || hh + rt + big + rb + dh + 2 * gp > SR.h) return null;
+    return { pf, bf, hf, rt, rb, hh, dh };
+  };
+  const most = mode => { let lo = L.card[1] * 1.05, hi = L.H * 0.7; if (!lay(lo, mode)) return 0; for (let k = 0; k < 18; k++) { const md = (lo + hi) / 2; if (lay(md, mode)) lo = md; else hi = md; } return Math.floor(lo); };
+  const bh = most('h'), bv = most('v');
+  if (bh || bv) {
+    const big = Math.max(bh, bv), P = lay(big, bh >= bv ? 'h' : 'v');
+    if (bh >= bv) {
+      const cardY = SR.y + (SR.h - (P.rt + big + P.rb)) / 2 + P.rt + big / 2, hw = big * ar / 2;
+      g.mid = { x: cx, cardY, big, head: { x: cx - hw - gp * 2, y: cardY - big * 0.12, a: 'r' }, dock: { x: cx + hw + gp * 2, y: cardY, a: 'l' }, headW: P.side - 4 };
+    } else {
+      const tot = P.hh + gp + P.rt + big + P.rb + gp + P.dh, top = SR.y + (SR.h - tot) / 2;
+      g.mid = { x: cx, cardY: top + P.hh + gp + P.rt + big / 2, big, head: { x: cx, y: top + P.hh / 2, a: 'c' }, dock: { x: cx, y: top + tot - P.dh / 2, a: 'c' }, headW: headMax };
+    }
+    Object.assign(g.mid, { hf: P.hf, bf: P.bf, pf: P.pf });
+  } else {   // 念のため（ふつうは起きない）：場の中央だけで
+    const big = Math.max(L.card[1] * 1.1, Math.min(CR.h * 0.6, CR.w * 0.5 / ar));
+    g.mid = { x: cx, cardY: CR.y + CR.h / 2, big, head: { x: cx, y: CR.y + 18, a: 'c' }, dock: { x: cx, y: CR.y + CR.h - 18, a: 'c' }, headW: CR.w - 8, hf: BF * 1.6, bf: BF * 1.2, pf: BF };
   }
   g.bk = g.mid.big / L.card[1];
   GEO = g;
@@ -2498,8 +2540,8 @@ function markOf(V, i) {
 function zoneHTML(V, i, cls, adj, pop, think) {
   const g = geom(V), z = g.z[i], q = V.ps[i], av = V.avs[i], isMe = i === V.me, hl = z.e === 'B' && g.meLeft;
   const tags = (q.cpu ? '<i class="tag">CPU</i>' : '') + (q.bot ? '<i class="tag">代行</i>' : '') + (!q.on && !q.cpu ? '<i class="tag r">切断</i>' : ''), meT = isMe && q.name !== 'あなた' ? '<i class="tag y">あなた</i>' : '';
-  return `<div class="zn ${cls}${hl ? ' hl' : ''}${z.nar ? ' nar' : ''}${isMe ? ' me' : ''}" data-seat="${i}" style="left:${z.x}px;top:${z.y}px;width:${z.w}px;height:${z.h}px;--c:${z.C};--i:${i}">${markOf(V, i)}`
-    + `<div class="zh"><div class="av">${aimg(av)}</div><div class="nm">${esc(q.name)}${tags}</div><div class="zc">${meT}<span class="hcnt" title="手札の枚数"><i></i>${q.hc}</span></div></div>`
+  return `<div class="zn ${cls}${hl ? ' hl' : ''}${z.nar ? ' nar' : ''}${isMe ? ' me' : ''}" data-seat="${i}" style="left:${z.x}px;top:${z.y}px;width:${z.w}px;height:${z.h}px;--c:${z.C};--i:${i}">`
+    + `<div class="zh"><div class="av">${aimg(av)}</div><div class="nm">${esc(q.name)}${tags}</div><div class="zc">${meT}<span class="hcnt" title="手札の枚数"><i></i>${q.hc}</span></div>${markOf(V, i)}</div>`
     + `<div class="fu">${faceHTML(V, q, adj, pop)}</div>${think ? '<i class="tk"><b></b><b></b><b></b></i>' : ''}</div>`;
 }
 /* 受け手のカーソルがどのボタンの上にあるか（自分・CPU・ほかの参加者） */
@@ -2543,14 +2585,14 @@ function centerHTML(V) {
   const a = actorV(V), mine = a === V.me && V.me >= 0, now = performance.now();
   if ((V.ph === 'reveal' || V.ph === 'over') && V.last) {
     const L = V.last, st = U.rev ? U.rev.st : 'done';
-    if (st === 'shown') return `<div class="c0">「${NM[L.claim]}」は${L.card === L.claim ? 'ホント' : 'ウソ'}だった</div><div class="c1 bigname">${av(L.taker)}${who(L.taker)} が引き取り</div>`;
+    if (st === 'shown') return `<div class="c0">「${NM[L.claim]}」は${L.card === L.claim ? 'ホント' : 'ウソ'}だった</div><div class="c1 bigname">${av(L.taker)}${who(L.taker)}</div><div class="c0">が引き取り</div>`;
     return '';
   }
   if (G.mode === 'client' && V.me < 0) return `<div class="c3">観戦中（このゲームには参加していません）</div>`;
   if (V.ph === 'respond' && V.off) {
     const O = V.off, e = now - (U.offAt || 0);
     const sub_ = e < TL.btn ? '' : O.to === V.me ? (G.mode === 'client' && G.pend ? '送信中…' : 'ホント？ ダウト？ パス？') : `${who(O.to)} が迷っています…`;
-    return `<div class="c0">${nm(O.from)} から</div><div class="c1 bigname">${av(O.to)}${who(O.to)} へ</div>${sub_ ? `<div class="c3">${sub_}</div>` : ''}`;
+    return `<div class="c0">${nm(O.from)} から</div><div class="c1 bigname">${av(O.to)}${who(O.to)}<span class="vb">へ</span></div>${sub_ ? `<div class="c3">${sub_}</div>` : ''}`;
   }
   if (V.ph === 'pass' && V.off) {
     if (mine) return `<div class="c1">中身は「${NM[V.off.card]}」</div><div class="c3">まだ見ていない人の席へドラッグして回そう</div>`;
@@ -2558,8 +2600,8 @@ function centerHTML(V) {
   }
   if (V.ph === 'flip' && V.off) {
     const O = V.off, cd = flipLeft(V, now);
-    if (mine) return `<div class="c1 bigname">カードをめくろう！</div><div class="c3 hb">${cd >= 0 ? `あと${cd}秒で自動でめくります` : 'カードをクリック'}</div>`;
-    return `<div class="c1 bigname">${av(O.from)}${who(O.from)} がめくります…</div><div class="c3 hb">ドキドキ…${cd >= 0 ? `（あと${cd}秒）` : ''}</div>`;
+    if (mine) return `<div class="c1">カードをめくろう！</div><div class="c3 hb">${cd >= 0 ? `あと${cd}秒で自動でめくります` : 'カードをクリック'}</div>`;
+    return `<div class="c1 bigname">${av(O.from)}${who(O.from)}</div><div class="c0">がめくります…</div><div class="c3 hb">ドキドキ…${cd >= 0 ? `（あと${cd}秒）` : ''}</div>`;
   }
   if (V.ph === 'offer') {
     if (mine) return `<div class="c1">あなたの番</div><div class="c3">${U.card != null ? '渡したい相手の席をクリック' : '手札を、渡したい相手の席までドラッグ'}</div>`;
@@ -2634,7 +2676,7 @@ function renderGame() {
   const g = geom(V), now = performance.now(), watchLike = V.me < 0, st0 = stage.style;
   if (geoVK !== g.key) {
     geoVK = g.key;
-    st0.setProperty('--fw', g.cw + 'px'); st0.setProperty('--fh', g.ch + 'px'); st0.setProperty('--cell', (g.ch + g.sr + g.hs) + 'px'); st0.setProperty('--pnw', g.panelW + 'px'); st0.setProperty('--bk', g.bk.toFixed(3)); st0.setProperty('--hdw', Math.round(g.mid.headW) + 'px');
+    st0.setProperty('--fw', g.cw + 'px'); st0.setProperty('--fh', g.ch + 'px'); st0.setProperty('--cell', (g.ch + g.sr + g.hs) + 'px'); st0.setProperty('--pnw', g.panelW + 'px'); st0.setProperty('--bk', g.bk.toFixed(3)); st0.setProperty('--hdw', Math.round(g.mid.headW) + 'px'); st0.setProperty('--hf', g.mid.hf.toFixed(1) + 'px'); st0.setProperty('--bf', g.mid.bf.toFixed(1) + 'px'); st0.setProperty('--pf', g.mid.pf.toFixed(1) + 'px');
     $('#g-plates')._h = null;
   }
   const mb = $('#g-menu'); mb.style.left = g.menu[0] + 'px'; mb.style.top = g.menu[1] + 'px';
